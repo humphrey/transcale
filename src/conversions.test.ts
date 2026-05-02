@@ -42,4 +42,34 @@ describe('convertValue', () => {
     expectClose(convertValue(volume, 1, 'gallons-us', 'liters'), 3.785412);
     expectClose(convertValue(volume, 1, 'cups-us', 'milliliters'), 236.588237);
   });
+
+  it('converts area units', () => {
+    const area = getCategory('area');
+
+    expectClose(convertValue(area, 1, 'acres', 'hectares'), 0.404686);
+    expectClose(convertValue(area, 100, 'square-meters', 'square-feet'), 1076.391042);
+  });
+
+  it('distinguishes decimal and binary data units', () => {
+    const data = getCategory('data');
+
+    expectClose(convertValue(data, 1, 'bytes', 'bits'), 8);
+    expectClose(convertValue(data, 1, 'gigabytes', 'gibibytes'), 0.931323);
+  });
+
+  it('converts pressure units', () => {
+    const pressure = getCategory('pressure');
+
+    expectClose(convertValue(pressure, 1, 'atmospheres', 'kilopascals'), 101.325);
+    expectClose(convertValue(pressure, 32, 'psi', 'bar'), 2.206322);
+  });
+
+  it('converts power and energy units', () => {
+    const power = getCategory('power');
+    const energy = getCategory('energy');
+
+    expectClose(convertValue(power, 1, 'horsepower-mechanical', 'watts'), 745.699872);
+    expectClose(convertValue(energy, 1, 'kilowatt-hours', 'megajoules'), 3.6);
+    expectClose(convertValue(energy, 1, 'kilocalories', 'kilojoules'), 4.184);
+  });
 });

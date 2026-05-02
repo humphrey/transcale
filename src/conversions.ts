@@ -3,7 +3,12 @@ export type ConversionCategoryId =
   | 'speed'
   | 'length'
   | 'mass'
-  | 'volume';
+  | 'volume'
+  | 'area'
+  | 'data'
+  | 'pressure'
+  | 'power'
+  | 'energy';
 
 export interface UnitDefinition {
   id: string;
@@ -152,6 +157,125 @@ export const conversionCategories: ConversionCategory[] = [
       'pints-us': 0.473176473,
       'quarts-us': 0.946352946,
       'gallons-us': 3.785411784,
+    },
+  }),
+  linearCategory({
+    id: 'area',
+    label: 'Area',
+    units: [
+      { id: 'square-meters', label: 'Square meters', symbol: 'm²' },
+      { id: 'square-kilometers', label: 'Square kilometers', symbol: 'km²' },
+      { id: 'square-feet', label: 'Square feet', symbol: 'ft²' },
+      { id: 'square-yards', label: 'Square yards', symbol: 'yd²' },
+      { id: 'acres', label: 'Acres', symbol: 'ac' },
+      { id: 'hectares', label: 'Hectares', symbol: 'ha' },
+      { id: 'square-miles', label: 'Square miles', symbol: 'mi²' },
+    ],
+    defaultLeftUnit: 'acres',
+    defaultRightUnit: 'hectares',
+    defaultRange: { min: 0, max: 10 },
+    factors: {
+      'square-meters': 1,
+      'square-kilometers': 1000000,
+      'square-feet': 0.09290304,
+      'square-yards': 0.83612736,
+      acres: 4046.8564224,
+      hectares: 10000,
+      'square-miles': 2589988.110336,
+    },
+  }),
+  linearCategory({
+    id: 'data',
+    label: 'Data',
+    units: [
+      { id: 'bits', label: 'Bits', symbol: 'bit' },
+      { id: 'bytes', label: 'Bytes', symbol: 'B' },
+      { id: 'kilobytes', label: 'Kilobytes', symbol: 'KB' },
+      { id: 'megabytes', label: 'Megabytes', symbol: 'MB' },
+      { id: 'gigabytes', label: 'Gigabytes', symbol: 'GB' },
+      { id: 'terabytes', label: 'Terabytes', symbol: 'TB' },
+      { id: 'kibibytes', label: 'Kibibytes', symbol: 'KiB' },
+      { id: 'mebibytes', label: 'Mebibytes', symbol: 'MiB' },
+      { id: 'gibibytes', label: 'Gibibytes', symbol: 'GiB' },
+      { id: 'tebibytes', label: 'Tebibytes', symbol: 'TiB' },
+    ],
+    defaultLeftUnit: 'gigabytes',
+    defaultRightUnit: 'gibibytes',
+    defaultRange: { min: 0, max: 512 },
+    factors: {
+      bits: 0.125,
+      bytes: 1,
+      kilobytes: 1000,
+      megabytes: 1000000,
+      gigabytes: 1000000000,
+      terabytes: 1000000000000,
+      kibibytes: 1024,
+      mebibytes: 1048576,
+      gibibytes: 1073741824,
+      tebibytes: 1099511627776,
+    },
+  }),
+  linearCategory({
+    id: 'pressure',
+    label: 'Pressure',
+    units: [
+      { id: 'pascals', label: 'Pascals', symbol: 'Pa' },
+      { id: 'kilopascals', label: 'Kilopascals', symbol: 'kPa' },
+      { id: 'bar', label: 'Bar', symbol: 'bar' },
+      { id: 'psi', label: 'Pounds per square inch', symbol: 'psi' },
+      { id: 'atmospheres', label: 'Atmospheres', symbol: 'atm' },
+      { id: 'millimeters-mercury', label: 'Millimeters of mercury', symbol: 'mmHg' },
+    ],
+    defaultLeftUnit: 'psi',
+    defaultRightUnit: 'bar',
+    defaultRange: { min: 0, max: 60 },
+    factors: {
+      pascals: 1,
+      kilopascals: 1000,
+      bar: 100000,
+      psi: 6894.757293168,
+      atmospheres: 101325,
+      'millimeters-mercury': 133.322387415,
+    },
+  }),
+  linearCategory({
+    id: 'power',
+    label: 'Power',
+    units: [
+      { id: 'watts', label: 'Watts', symbol: 'W' },
+      { id: 'kilowatts', label: 'Kilowatts', symbol: 'kW' },
+      { id: 'horsepower-mechanical', label: 'Horsepower', symbol: 'hp' },
+    ],
+    defaultLeftUnit: 'horsepower-mechanical',
+    defaultRightUnit: 'kilowatts',
+    defaultRange: { min: 0, max: 500 },
+    factors: {
+      watts: 1,
+      kilowatts: 1000,
+      'horsepower-mechanical': 745.6998715822702,
+    },
+  }),
+  linearCategory({
+    id: 'energy',
+    label: 'Energy',
+    units: [
+      { id: 'joules', label: 'Joules', symbol: 'J' },
+      { id: 'kilojoules', label: 'Kilojoules', symbol: 'kJ' },
+      { id: 'megajoules', label: 'Megajoules', symbol: 'MJ' },
+      { id: 'watt-hours', label: 'Watt hours', symbol: 'Wh' },
+      { id: 'kilowatt-hours', label: 'Kilowatt hours', symbol: 'kWh' },
+      { id: 'kilocalories', label: 'Kilocalories', symbol: 'kcal' },
+    ],
+    defaultLeftUnit: 'kilowatt-hours',
+    defaultRightUnit: 'megajoules',
+    defaultRange: { min: 0, max: 100 },
+    factors: {
+      joules: 1,
+      kilojoules: 1000,
+      'watt-hours': 3600,
+      'kilowatt-hours': 3600000,
+      kilocalories: 4184,
+      megajoules: 1000000,
     },
   }),
 ];
