@@ -75,6 +75,7 @@ function App() {
         }}
         right={{
           convert: value => convertValue(category, value, leftUnit.id, rightUnit.id),
+          invert: value => convertValue(category, value, rightUnit.id, leftUnit.id),
           format: value => formatValue(value, rightUnit),
         }}
         landmarks={landmarks}

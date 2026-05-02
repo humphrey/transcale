@@ -72,4 +72,11 @@ describe('convertValue', () => {
     expectClose(convertValue(energy, 1, 'kilowatt-hours', 'megajoules'), 3.6);
     expectClose(convertValue(energy, 1, 'kilocalories', 'kilojoules'), 4.184);
   });
+
+  it('converts inverse fuel economy units', () => {
+    const fuel = getCategory('fuel-economy');
+
+    expectClose(convertValue(fuel, 30, 'mpg-us', 'liters-per-100km'), 7.840486);
+    expectClose(convertValue(fuel, 40, 'mpg-us', 'kilometers-per-liter'), 17.005748);
+  });
 });

@@ -18,6 +18,7 @@ interface Props {
   }
   right: {
     convert: (leftValue: number) => number
+    invert: (rightValue: number) => number
     format: (value: number) => string
   }
   landmarks?: ScaleLandmark[]
@@ -26,9 +27,13 @@ interface Props {
 
 export const Scale = ({left, right, ...props}: Props) => {
 
-  const range2 = {
+  const convertedRange = {
     min: right.convert(left.range.min),
     max: right.convert(left.range.max),
+  };
+  const range2 = {
+    min: Math.min(convertedRange.min, convertedRange.max),
+    max: Math.max(convertedRange.min, convertedRange.max),
   };
 
 
@@ -48,6 +53,7 @@ export const Scale = ({left, right, ...props}: Props) => {
           align='right'
           range={range2}
           targetCount={10}
+          getTop={(value) => (left.range.max - right.invert(value)) / (left.range.max - left.range.min)}
           {...right}
         />
         {props.landmarks?.map((landmark) => {

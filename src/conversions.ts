@@ -8,7 +8,8 @@ export type ConversionCategoryId =
   | 'data'
   | 'pressure'
   | 'power'
-  | 'energy';
+  | 'energy'
+  | 'fuel-economy';
 
 export interface UnitDefinition {
   id: string;
@@ -278,6 +279,31 @@ export const conversionCategories: ConversionCategory[] = [
       megajoules: 1000000,
     },
   }),
+  {
+    id: 'fuel-economy',
+    label: 'Fuel',
+    units: [
+      { id: 'mpg-us', label: 'Miles per US gallon', symbol: 'mpg US' },
+      { id: 'mpg-uk', label: 'Miles per UK gallon', symbol: 'mpg UK' },
+      { id: 'liters-per-100km', label: 'Liters per 100 km', symbol: 'L/100km' },
+      { id: 'kilometers-per-liter', label: 'Kilometers per liter', symbol: 'km/L' },
+    ],
+    defaultLeftUnit: 'mpg-us',
+    defaultRightUnit: 'liters-per-100km',
+    defaultRange: { min: 5, max: 80 },
+    toBase: (value, unitId) => {
+      if (unitId === 'mpg-us') return value * 1.609344 / 3.785411784;
+      if (unitId === 'mpg-uk') return value * 1.609344 / 4.54609;
+      if (unitId === 'liters-per-100km') return 100 / value;
+      return value;
+    },
+    fromBase: (value, unitId) => {
+      if (unitId === 'mpg-us') return value * 3.785411784 / 1.609344;
+      if (unitId === 'mpg-uk') return value * 4.54609 / 1.609344;
+      if (unitId === 'liters-per-100km') return 100 / value;
+      return value;
+    },
+  },
 ];
 
 export const getCategory = (categoryId: ConversionCategoryId) => {
