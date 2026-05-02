@@ -28,6 +28,11 @@ describe('landmarks', () => {
     expect(getLandmarksForCategory('length').length).toBeGreaterThanOrEqual(4);
     expect(getLandmarksForCategory('mass').length).toBeGreaterThanOrEqual(2);
     expect(getLandmarksForCategory('volume').length).toBeGreaterThanOrEqual(4);
+    expect(getLandmarksForCategory('area').length).toBeGreaterThanOrEqual(4);
+    expect(getLandmarksForCategory('data').length).toBeGreaterThanOrEqual(3);
+    expect(getLandmarksForCategory('pressure').length).toBeGreaterThanOrEqual(2);
+    expect(getLandmarksForCategory('power').length).toBeGreaterThanOrEqual(2);
+    expect(getLandmarksForCategory('energy').length).toBeGreaterThanOrEqual(2);
   });
 
   it('keeps conversion landmarks numerically meaningful', () => {
