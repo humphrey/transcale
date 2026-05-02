@@ -1,11 +1,11 @@
 {
   "name": "Transcale Visual Converter",
   "short_name": "Transcale",
-  "description": "A simple app for doing conversions visually on a scale.!",
+  "description": "A fast visual converter for learning units by comparison.",
   "start_url": "/transcale/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#003355",
+  "background_color": "#081117",
+  "theme_color": "#0d1820",
   "orientation": "portrait",
   "icons": [
     {
