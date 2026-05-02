@@ -40,7 +40,7 @@ export const useScaleGestures = (props: Props) => {
   return {
     ref, 
     ...bind(), 
-    styles: {
+    style: {
       touchAction: 'none', 
     }};
 };
