@@ -6,6 +6,8 @@ import { Scale } from './Scale';
 import { useScaleGestures } from './useScaleGestures';
 import styles from './App.module.scss';
 
+type LandmarkDensity = 'off' | 'sparse' | 'rich';
+
 function App() {
   const initialPreferences = React.useMemo(
     () => typeof window === 'undefined' ? getDefaultPreferences() : loadPreferences(),
@@ -15,17 +17,22 @@ function App() {
   const category = getCategory(categoryId);
   const [leftUnitId, setLeftUnitId] = React.useState(initialPreferences.leftUnitId);
   const [rightUnitId, setRightUnitId] = React.useState(initialPreferences.rightUnitId);
+  const [landmarkDensity, setLandmarkDensity] = React.useState<LandmarkDensity>('sparse');
   const leftUnit = getUnit(category, leftUnitId);
   const rightUnit = getUnit(category, rightUnitId);
-  const landmarks = getLandmarksForCategory(category.id).map((landmark) => {
-    const projected = projectLandmark(landmark, leftUnit.id);
+  const landmarks = getLandmarksForCategory(category.id)
+    .filter((landmark) => landmarkDensity !== 'off' && (
+      landmarkDensity === 'rich' || landmark.kind !== 'regional'
+    ))
+    .map((landmark) => {
+      const projected = projectLandmark(landmark, leftUnit.id);
 
-    return {
-      value: projected.valueInUnit,
-      label: projected.label,
-      confidence: projected.confidence,
-    };
-  });
+      return {
+        value: projected.valueInUnit,
+        label: projected.label,
+        confidence: projected.confidence,
+      };
+    });
 
   const [range,  setRange] = React.useState(category.defaultRange);
   const focusValue = (range.min + range.max) / 2;
@@ -126,6 +133,19 @@ function App() {
               <option key={unit.id} value={unit.id}>{unit.label}</option>
             ))}
           </select>
+        </div>
+        <div className={styles.landmarkControls} aria-label="Landmark density">
+          {(['off', 'sparse', 'rich'] as const).map((density) => (
+            <button
+              aria-pressed={landmarkDensity === density}
+              className={styles.categoryButton}
+              key={density}
+              onClick={() => setLandmarkDensity(density)}
+              type="button"
+            >
+              {density[0].toUpperCase() + density.slice(1)}
+            </button>
+          ))}
         </div>
       </div>
       <div className={styles.bottomBar}>
