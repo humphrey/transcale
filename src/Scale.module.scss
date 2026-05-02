@@ -6,6 +6,7 @@ $verticalLineWidth: 2px;
 
 .scale {
   height: calc(100vh - $vOverlap - $vOverlap);
+  height: calc(100dvh - $vOverlap - $vOverlap);
   width: 100vw;
   position: relative;
   margin: $vOverlap 0;

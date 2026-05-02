@@ -1,5 +1,6 @@
 .app {
   min-height: 100vh;
+  min-height: 100dvh;
   touch-action: none;
   user-select: none;
 }
@@ -17,7 +18,7 @@
 
 .topBar {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 8px 8px;
   top: 0;
 }
 
@@ -30,7 +31,7 @@
   font-size: 0.85rem;
   gap: 8px;
   justify-content: center;
-  padding: 8px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
 }
 
 .title {
@@ -92,6 +93,11 @@
   font: inherit;
   min-width: 0;
   padding: 8px;
+}
+
+.unitSelect option {
+  background: #101d24;
+  color: #f5fbff;
 }
 
 .iconButton {
