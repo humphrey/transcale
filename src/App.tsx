@@ -1,14 +1,17 @@
 import React from 'react';
-import { convertValue, formatValue, getCategory, getUnit } from './conversions';
+import { ConversionCategoryId, conversionCategories, convertValue, formatValue, getCategory, getUnit } from './conversions';
 import { getLandmarksForCategory, projectLandmark } from './landmarks';
 import { Scale } from './Scale';
 import { useScaleGestures } from './useScaleGestures';
+import styles from './App.module.scss';
 
 function App() {
-  const [categoryId] = React.useState('temperature' as const);
+  const [categoryId, setCategoryId] = React.useState<ConversionCategoryId>('temperature');
   const category = getCategory(categoryId);
-  const leftUnit = getUnit(category, category.defaultLeftUnit);
-  const rightUnit = getUnit(category, category.defaultRightUnit);
+  const [leftUnitId, setLeftUnitId] = React.useState(category.defaultLeftUnit);
+  const [rightUnitId, setRightUnitId] = React.useState(category.defaultRightUnit);
+  const leftUnit = getUnit(category, leftUnitId);
+  const rightUnit = getUnit(category, rightUnitId);
   const landmarks = getLandmarksForCategory(category.id).map((landmark) => {
     const projected = projectLandmark(landmark, leftUnit.id);
 
@@ -19,7 +22,16 @@ function App() {
     };
   });
 
-  const [range,  setRange] = React.useState(category.defaultRange)
+  const [range,  setRange] = React.useState(category.defaultRange);
+
+  const setCategory = (nextCategoryId: ConversionCategoryId) => {
+    const nextCategory = getCategory(nextCategoryId);
+
+    setCategoryId(nextCategoryId);
+    setLeftUnitId(nextCategory.defaultLeftUnit);
+    setRightUnitId(nextCategory.defaultRightUnit);
+    setRange(nextCategory.defaultRange);
+  };
 
   const bind = useScaleGestures({
     onPan: d => setRange(oldRange => {
@@ -37,7 +49,7 @@ function App() {
   })
 
   return (
-    <div {...bind} style={{touchAction: 'none', userSelect: 'none'}}>
+    <div {...bind} className={styles.app}>
       <Scale
         left={{
           range,
@@ -49,11 +61,63 @@ function App() {
         }}
         landmarks={landmarks}
       />
-      <div style={{position: 'fixed', top: 0, left: 0, right: 0, padding: '3px', background: '#035', textAlign: 'center', fontSize: '85%'}}>
-        Transcale Visual Converter · {category.label}: {leftUnit.symbol} / {rightUnit.symbol}
+      <div className={styles.topBar}>
+        <div className={styles.title}>
+          Transcale Visual Converter · {category.label}
+        </div>
+        <div className={styles.categoryTabs} aria-label="Conversion categories">
+          {conversionCategories.map((item) => (
+            <button
+              aria-pressed={item.id === category.id}
+              className={styles.categoryButton}
+              key={item.id}
+              onClick={() => setCategory(item.id)}
+              type="button"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div className={styles.unitControls}>
+          <select
+            aria-label="Left unit"
+            className={styles.unitSelect}
+            onChange={(event) => setLeftUnitId(event.target.value)}
+            value={leftUnit.id}
+          >
+            {category.units.map((unit) => (
+              <option key={unit.id} value={unit.id}>{unit.label}</option>
+            ))}
+          </select>
+          <button
+            aria-label="Swap units"
+            className={styles.iconButton}
+            onClick={() => {
+              setLeftUnitId(rightUnit.id);
+              setRightUnitId(leftUnit.id);
+            }}
+            type="button"
+          >
+            ⇄
+          </button>
+          <select
+            aria-label="Right unit"
+            className={styles.unitSelect}
+            onChange={(event) => setRightUnitId(event.target.value)}
+            value={rightUnit.id}
+          >
+            {category.units.map((unit) => (
+              <option key={unit.id} value={unit.id}>{unit.label}</option>
+            ))}
+          </select>
+        </div>
       </div>
-      <div style={{position: 'fixed', bottom: 0, left: 0, right: 0, padding: '3px', background: '#222', borderTop: '1px solid #444', color: '#777', textAlign: 'center', fontSize: '85%'}}>
-        Drag &amp; pinch to zoom. <span onClick={() => setRange(category.defaultRange)}>[RESET]</span>
+      <div className={styles.bottomBar}>
+        <span>Drag &amp; pinch to zoom.</span>
+        <button className={styles.iconButton} onClick={() => setRange(category.defaultRange)} type="button">
+          Reset
+        </button>
+        <span className={styles.hint}>{leftUnit.symbol} / {rightUnit.symbol}</span>
       </div>
     </div>
   )
