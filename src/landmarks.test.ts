@@ -33,6 +33,7 @@ describe('landmarks', () => {
     expect(getLandmarksForCategory('pressure').length).toBeGreaterThanOrEqual(2);
     expect(getLandmarksForCategory('power').length).toBeGreaterThanOrEqual(2);
     expect(getLandmarksForCategory('energy').length).toBeGreaterThanOrEqual(2);
+    expect(getLandmarksForCategory('fuel-economy').length).toBeGreaterThanOrEqual(4);
   });
 
   it('keeps conversion landmarks numerically meaningful', () => {
