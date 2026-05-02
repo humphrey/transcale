@@ -97,3 +97,38 @@
 .hint {
   color: #7f929c;
 }
+
+.focusLine {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  left: 50%;
+  max-width: min(560px, calc(100vw - 24px));
+  pointer-events: none;
+  position: fixed;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  z-index: 5;
+}
+
+.focusRule {
+  border-top: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 18px rgba(158, 230, 210, 0.34);
+}
+
+.focusValue {
+  background: rgba(8, 17, 23, 0.72);
+  border: 1px solid rgba(158, 230, 210, 0.38);
+  border-radius: 8px;
+  color: #f7fcff;
+  font-size: clamp(1.1rem, 4vw, 1.8rem);
+  font-weight: 750;
+  overflow: hidden;
+  padding: 8px 10px;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+}

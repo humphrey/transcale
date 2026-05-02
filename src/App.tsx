@@ -23,6 +23,8 @@ function App() {
   });
 
   const [range,  setRange] = React.useState(category.defaultRange);
+  const focusValue = (range.min + range.max) / 2;
+  const focusConvertedValue = convertValue(category, focusValue, leftUnit.id, rightUnit.id);
 
   const setCategory = (nextCategoryId: ConversionCategoryId) => {
     const nextCategory = getCategory(nextCategoryId);
@@ -61,6 +63,11 @@ function App() {
         }}
         landmarks={landmarks}
       />
+      <div className={styles.focusLine} aria-label="Focused conversion">
+        <div className={styles.focusValue}>{formatValue(focusValue, leftUnit)}</div>
+        <div className={styles.focusRule} />
+        <div className={styles.focusValue}>{formatValue(focusConvertedValue, rightUnit)}</div>
+      </div>
       <div className={styles.topBar}>
         <div className={styles.title}>
           Transcale Visual Converter · {category.label}

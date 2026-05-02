@@ -9,6 +9,7 @@ describe('App', () => {
     expect(screen.getByText(/Transcale Visual Converter/)).toBeInTheDocument();
     expect(screen.getByText(/Drag & pinch to zoom/)).toBeInTheDocument();
     expect(screen.getByText('Water freezes')).toBeInTheDocument();
+    expect(screen.getByLabelText('Focused conversion')).toBeInTheDocument();
   });
 
   it('switches categories and resets the default units', () => {
