@@ -17,7 +17,7 @@ export const useMinorMarkerValues = ({majorMarkers}: Opts) => {
 
     const majorStep = majorMarkers[1] - majorMarkers[0];
 
-    for (let fraction of fractions) {
+    for (const fraction of fractions) {
       if (majorStep / fraction <= maxMinorMarkersPerInterval) {
         selectedFraction = fraction;
         break;
@@ -40,5 +40,5 @@ export const useMinorMarkerValues = ({majorMarkers}: Opts) => {
 
     return minorMarkers.map((value) => Number(value.toFixed(2)));
     
-  }, [majorMarkers, maxMinorMarkersPerInterval]);
+  }, [majorMarkers]);
 };

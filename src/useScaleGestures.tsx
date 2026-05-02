@@ -19,11 +19,12 @@ export const useScaleGestures = (props: Props) => {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const handler = (e: Event) => e.preventDefault();
-    if (ref.current) ref.current.addEventListener('wheel', handler);
+    const element = ref.current;
+    if (element) element.addEventListener('wheel', handler);
     return () => {
-      if (ref.current) ref.current.removeEventListener('wheel', handler);
+      if (element) element.removeEventListener('wheel', handler);
     }
-  }, [ref.current]);
+  }, []);
 
   // Handle guestures
   const bind = useGesture({

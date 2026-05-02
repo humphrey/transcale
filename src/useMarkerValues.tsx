@@ -18,7 +18,7 @@ export const useMarkerValues = ({range: {min, max}, targetCount}: Opts) => {
     const exponent = Math.floor(log10StepSize);
     const factor = log10StepSize - exponent;
 
-    let step = Math.pow(10, exponent) * (factor < Math.log10(2) ? 1 : factor < Math.log10(5) ? 2 : 5);
+    const step = Math.pow(10, exponent) * (factor < Math.log10(2) ? 1 : factor < Math.log10(5) ? 2 : 5);
     const decimalPlaces = exponent < 0 ? Math.abs(exponent) : 0;
 
     // Round min and max to the nearest multiple of step
