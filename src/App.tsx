@@ -1,15 +1,15 @@
 import React from 'react';
+import { convertValue, formatValue, getCategory, getUnit } from './conversions';
 import { Scale } from './Scale';
 import { useScaleGestures } from './useScaleGestures';
 
-
-const defaultRange = {min: -50, max: 50};
-
-
 function App() {
+  const [categoryId] = React.useState('temperature' as const);
+  const category = getCategory(categoryId);
+  const leftUnit = getUnit(category, category.defaultLeftUnit);
+  const rightUnit = getUnit(category, category.defaultRightUnit);
 
-  const [range,  setRange] = React.useState(defaultRange)
-  const celsiusToFahrenheit = (c: number) => (c * 9/5) + 32;
+  const [range,  setRange] = React.useState(category.defaultRange)
 
   const bind = useScaleGestures({
     onPan: d => setRange(oldRange => {
@@ -31,18 +31,18 @@ function App() {
       <Scale
         left={{
           range,
-          format: degrees => `${degrees}°C`,
+          format: value => formatValue(value, leftUnit),
         }}
         right={{
-          convert: celsiusToFahrenheit,
-          format: degrees => `${degrees}°F`,
+          convert: value => convertValue(category, value, leftUnit.id, rightUnit.id),
+          format: value => formatValue(value, rightUnit),
         }}
       />
       <div style={{position: 'fixed', top: 0, left: 0, right: 0, padding: '3px', background: '#035', textAlign: 'center', fontSize: '85%'}}>
-        Transcale Visual Converter
+        Transcale Visual Converter · {category.label}: {leftUnit.symbol} / {rightUnit.symbol}
       </div>
       <div style={{position: 'fixed', bottom: 0, left: 0, right: 0, padding: '3px', background: '#222', borderTop: '1px solid #444', color: '#777', textAlign: 'center', fontSize: '85%'}}>
-        Drag &amp; pinch to zoom. <span onClick={() => setRange(defaultRange)}>[RESET]</span>
+        Drag &amp; pinch to zoom. <span onClick={() => setRange(category.defaultRange)}>[RESET]</span>
       </div>
     </div>
   )

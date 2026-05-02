@@ -6,7 +6,7 @@ describe('App', () => {
   it('renders the visual converter shell', () => {
     render(<App />);
 
-    expect(screen.getByText('Transcale Visual Converter')).toBeInTheDocument();
+    expect(screen.getByText(/Transcale Visual Converter/)).toBeInTheDocument();
     expect(screen.getByText(/Drag & pinch to zoom/)).toBeInTheDocument();
   });
 });
