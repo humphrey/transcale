@@ -1,5 +1,6 @@
 import React from 'react';
 import { convertValue, formatValue, getCategory, getUnit } from './conversions';
+import { getLandmarksForCategory, projectLandmark } from './landmarks';
 import { Scale } from './Scale';
 import { useScaleGestures } from './useScaleGestures';
 
@@ -8,6 +9,15 @@ function App() {
   const category = getCategory(categoryId);
   const leftUnit = getUnit(category, category.defaultLeftUnit);
   const rightUnit = getUnit(category, category.defaultRightUnit);
+  const landmarks = getLandmarksForCategory(category.id).map((landmark) => {
+    const projected = projectLandmark(landmark, leftUnit.id);
+
+    return {
+      value: projected.valueInUnit,
+      label: projected.label,
+      confidence: projected.confidence,
+    };
+  });
 
   const [range,  setRange] = React.useState(category.defaultRange)
 
@@ -37,6 +47,7 @@ function App() {
           convert: value => convertValue(category, value, leftUnit.id, rightUnit.id),
           format: value => formatValue(value, rightUnit),
         }}
+        landmarks={landmarks}
       />
       <div style={{position: 'fixed', top: 0, left: 0, right: 0, padding: '3px', background: '#035', textAlign: 'center', fontSize: '85%'}}>
         Transcale Visual Converter · {category.label}: {leftUnit.symbol} / {rightUnit.symbol}

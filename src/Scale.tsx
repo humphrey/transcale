@@ -1,5 +1,12 @@
 import { Markers } from './Markers';
+import { LandmarkConfidence } from './landmarks';
 import styles from './Scale.module.scss';
+
+interface ScaleLandmark {
+  value: number
+  label: string
+  confidence: LandmarkConfidence
+}
 
 interface Props {
   left: {
@@ -13,6 +20,7 @@ interface Props {
     convert: (leftValue: number) => number
     format: (value: number) => string
   }
+  landmarks?: ScaleLandmark[]
   children?: React.ReactNode
 }
 
@@ -42,6 +50,26 @@ export const Scale = ({left, right, ...props}: Props) => {
           targetCount={10}
           {...right}
         />
+        {props.landmarks?.map((landmark) => {
+          const top = (left.range.max - landmark.value) / (left.range.max - left.range.min);
+
+          if (top < 0 || top > 1) {
+            return null;
+          }
+
+          return (
+            <div
+              className={styles.landmark}
+              data-confidence={landmark.confidence}
+              key={landmark.label}
+              style={{top: `${top * 100}%`}}
+              title={landmark.confidence}
+            >
+              <span className={styles.landmarkLine} />
+              <span className={styles.landmarkLabel}>{landmark.label}</span>
+            </div>
+          );
+        })}
       </div>
     </>
   );
