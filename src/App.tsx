@@ -1,15 +1,20 @@
 import React from 'react';
 import { ConversionCategoryId, conversionCategories, convertValue, formatValue, getCategory, getUnit } from './conversions';
 import { getLandmarksForCategory, projectLandmark } from './landmarks';
+import { getDefaultPreferences, loadPreferences, savePreferences } from './preferences';
 import { Scale } from './Scale';
 import { useScaleGestures } from './useScaleGestures';
 import styles from './App.module.scss';
 
 function App() {
-  const [categoryId, setCategoryId] = React.useState<ConversionCategoryId>('temperature');
+  const initialPreferences = React.useMemo(
+    () => typeof window === 'undefined' ? getDefaultPreferences() : loadPreferences(),
+    [],
+  );
+  const [categoryId, setCategoryId] = React.useState<ConversionCategoryId>(initialPreferences.categoryId);
   const category = getCategory(categoryId);
-  const [leftUnitId, setLeftUnitId] = React.useState(category.defaultLeftUnit);
-  const [rightUnitId, setRightUnitId] = React.useState(category.defaultRightUnit);
+  const [leftUnitId, setLeftUnitId] = React.useState(initialPreferences.leftUnitId);
+  const [rightUnitId, setRightUnitId] = React.useState(initialPreferences.rightUnitId);
   const leftUnit = getUnit(category, leftUnitId);
   const rightUnit = getUnit(category, rightUnitId);
   const landmarks = getLandmarksForCategory(category.id).map((landmark) => {
@@ -25,6 +30,10 @@ function App() {
   const [range,  setRange] = React.useState(category.defaultRange);
   const focusValue = (range.min + range.max) / 2;
   const focusConvertedValue = convertValue(category, focusValue, leftUnit.id, rightUnit.id);
+
+  React.useEffect(() => {
+    savePreferences({ categoryId, leftUnitId, rightUnitId });
+  }, [categoryId, leftUnitId, rightUnitId]);
 
   const setCategory = (nextCategoryId: ConversionCategoryId) => {
     const nextCategory = getCategory(nextCategoryId);
